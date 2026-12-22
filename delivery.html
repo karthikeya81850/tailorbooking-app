@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}<div class="card"><h2>Pickup and delivery · {{ order.service }}</h2><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><label>Pickup date</label><input type="date" name="pickup" required><label>Delivery date</label><input type="date" name="delivery" required><label>Delivery Address:</label>
+
+<textarea
+    name="delivery_address"
+    placeholder="Enter your complete delivery address"
+    required></textarea><label>Delivery Type:</label>
+<select name="delivery_type" required>
+    <option value="">Select Delivery Type</option>
+    <option value="Home Delivery">Home Delivery</option>
+    <option value="Store Pickup">Store Pickup</option>
+</select>
+
+          <button>Save schedule</button></form></div>{% endblock %}

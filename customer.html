@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block content %}<h1>Customer dashboard</h1><p>Welcome {{ session.name }}</p><div class="grid"><a class="card" href="{{ url_for('book') }}">Book appointment</a><a class="card" href="{{ url_for('measurements') }}">Save measurements</a><a class="card" href="{{ url_for('feedback') }}">Submit feedback</a><a class="card" href="{{ url_for('issue') }}">Raise an issue</a></div><div class="card"><h2>Appointments</h2>{% for a in appointments %}<p>{{ a.service }} · {{ a.day }} · {{ a.slot }} · {{ a.status }}</p>{% else %}<p>No appointments yet.</p>{% endfor %}</div><div class="card"><h2>Orders</h2>{% for o in orders %}<p>{{ o.service }} · {{ o.status }} · <a href="{{ url_for('delivery',oid=o.order_id) }}">Schedule pickup/delivery</a></p>{% else %}<p>No orders yet.</p>{% endfor %}</div><div class="card"><h3>Saved measurement records: {{ measurements|length }}</h3><h3>Delivery schedules: {{ deliveries|length }}</h3>{% for d in deliveries %}
+    <div class="card">
+        <h3>Delivery Details</h3>
+
+        <p><b>Delivery ID:</b>
+            {{ d.get('delivery_id', 'N/A') }}</p>
+
+        <p><b>Order ID:</b>
+            {{ d.get('order_id', 'N/A') }}</p>
+
+        <p><b>Delivery Type:</b>
+            {{ d.get('delivery_type', 'N/A') }}</p>
+
+        <p><b>Pickup Date:</b>
+            {{ d.get('pickup_date', 'N/A') }}</p>
+
+        <p><b>Delivery Date:</b>
+            {{ d.get('delivery_date', 'N/A') }}</p>
+
+        <p><b>Delivery Address:</b>
+            {{ d.get('delivery_address', 'N/A') }}</p>
+
+        <p><b>Status:</b>
+            {{ d.get('status') or d.get('delivery_status', 'N/A') }}</p>
+    </div>
+{% else %}
+    <p>No delivery schedules found.</p>
+{% endfor %}{% endblock %}
